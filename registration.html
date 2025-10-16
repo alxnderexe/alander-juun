@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>ลงทะเบียนอบรม - AI Empower</title>
+  <link rel="stylesheet" href="style.css">
+  <script>
+    function validateForm(event) {
+      event.preventDefault(); // ป้องกันการรีเฟรชหน้า
+
+      const name = document.getElementById("fullname").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const status = document.getElementById("status").value;
+      const button = document.getElementById("submitBtn");
+
+      // ตรวจสอบชื่อห้ามมีตัวเลข
+      const namePattern = /^[A-Za-zก-๙\s]+$/;
+      if (!namePattern.test(name)) {
+        alert("กรุณากรอกชื่อ-นามสกุลให้ถูกต้อง (ห้ามมีตัวเลขหรือสัญลักษณ์)");
+        return;
+      }
+
+      // ตรวจสอบว่ากรอกครบหรือยัง
+      if (!name || !email || !phone || !status) {
+        alert("กรุณากรอกข้อมูลให้ครบทุกช่องที่มี *");
+        return;
+      }
+
+      // ถ้าผ่านทั้งหมด
+      alert("✅ ลงทะเบียนสำเร็จ! ขอบคุณที่เข้าร่วมอบรม AI Empower");
+      button.value = "ลงทะเบียนแล้ว";
+      button.disabled = true;
+      button.style.backgroundColor = "#777";
+    }
+  </script>
+</head>
+<body>
+  <header>
+    <h1>ลงทะเบียนอบรม Generative AI for Educator</h1>
+  </header>
+
+  <nav>
+    <a href="index.html">หน้าหลัก</a>
+    <a href="schedule.html">กำหนดการ</a>
+    <a href="registration.html" class="active">ลงทะเบียน</a>
+    <a href="payment.html">แจ้งชำระเงิน</a>
+    <a href="contact.html">ติดต่อ</a>
+  </nav>
+
+  <main>
+    <form onsubmit="validateForm(event)">
+      <label>ชื่อ-นามสกุล*: </label><br>
+      <input type="text" id="fullname" required><br><br>
+
+      <label>อีเมล*: </label><br>
+      <input type="email" id="email" required><br><br>
+
+      <label>เบอร์โทรศัพท์*: </label><br>
+      <input type="tel" id="phone" pattern="[0-9]{9,10}" required><br><br>
+
+      <label>สถานะ/สังกัด*: </label><br>
+      <select id="status" required>
+        <option value="">-- กรุณาเลือก --</option>
+        <option>ครู/อาจารย์</option>
+        <option>บุคลากรทางการศึกษา</option>
+        <option>นักศึกษา</option>
+      </select><br><br>
+
+      <label>ความคาดหวังจากการอบรม:</label><br>
+      <textarea id="expectation" rows="4"></textarea><br><br>
+
+      <input type="submit" id="submitBtn" value="ลงทะเบียน">
+    </form>
+  </main>
+
+  <footer>
+    จัดทำโดย นาย นิติพงษ์ คำหวาน
+  </footer>
+</body>
+</html>
